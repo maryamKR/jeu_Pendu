@@ -1,4 +1,5 @@
 import random
+from queue import PriorityQueue
 
 
 def choisir_mot(liste):
@@ -35,13 +36,13 @@ def devoile_lettre(lettre, mot_joueur, mot_machine):
 
 
 def lependu():
-    while True:
-        liste_mots = ["PYTHON", "AGADIR", "ORDINATEUR", "ECOLE"]
+        liste_mots = ["PYTHON", "AGADIR", "ORDINATEUR", "ECOLE", "LE"]
 
         mot_machine = choisir_mot(liste_mots)
         mot_joueur = cree_mot_joueur(mot_machine)
 
-        max_tentative = len(mot_machine) * 2
+        max_tentative = 2 * len(mot_machine)
+        print(max_tentative)
         tentative = 0
 
         while mot_machine != mot_joueur and tentative < max_tentative:
@@ -52,21 +53,42 @@ def lependu():
             nouveau = devoile_lettre(lettre, mot_joueur, mot_machine)
 
 
-            if nouveau != mot_joueur:
-                mot_joueur = nouveau
-                tentative += 1
+            mot_joueur = nouveau
+            tentative += 1
+
 
         if mot_joueur == mot_machine:
             print(f"\nBravo ! vous avez trouvez le mot : {mot_machine} en {tentative} coups")
+            return True
         else:
             print(f"\nDesole : vous avez perdu en cherchant le mot : {mot_machine}")
-
-        rejouer = input("voulez-vous rejouer (o/n) : ")
-        if rejouer == "n":
-            break
+            return False
 
 
-lependu()
+
+def afficher_score(score):
+    print(f"Score actuel: {score}")
+
+
+def joue_dependu():
+    score = 0
+    jouer = "oui"
+
+    while jouer == "oui":
+        gagne = lependu()
+
+        if gagne:
+            score += 10
+        else:
+            score -= 5
+        afficher_score(score)
+
+        jouer = input("\nVoulez-vous rejouer ? (oui/non) ").lower()
+
+    print("\nScore final :", score)
+
+joue_dependu()
+
 
 
 
